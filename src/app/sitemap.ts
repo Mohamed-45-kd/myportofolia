@@ -11,27 +11,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticRoutes = [
     { path: "", priority: 1 },
-    { path: "/about", priority: 0.9 },
-    { path: "/stories", priority: 0.9 },
-    { path: "/projects", priority: 0.9 },
-    { path: "/services", priority: 0.8 },
-    { path: "/skills", priority: 0.7 },
-    { path: "/journey", priority: 0.7 },
-    { path: "/blog", priority: 0.7 },
-    { path: "/contact", priority: 0.8 },
-  ].map((r) => ({
+    { path: "/blog", priority: 0.6 },
+].map((r) => ({
     url: `${site.url}${r.path}`,
     lastModified: now,
     changeFrequency: "monthly" as const,
     priority: r.priority,
   }));
 
-  const projectRoutes = publishedProjects.map((p) => ({
-    url: `${site.url}/projects/${p.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.8,
-  }));
+  const projectRoutes: MetadataRoute.Sitemap = [];
+  void publishedProjects;
 
   const postRoutes = publishedPosts.map((p) => ({
     url: `${site.url}/blog/${p.slug}`,

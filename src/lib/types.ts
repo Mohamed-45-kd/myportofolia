@@ -83,6 +83,8 @@ export interface Database {
   posts: PostRecord[];
   messages: MessageRecord[];
   settings: SettingsRecord;
+  /** "Send love" counter on the home page. */
+  loves?: number;
 }
 
-export type Collection = Exclude<keyof Database, "version" | "settings">;
+export type Collection = Exclude<keyof Database, "version" | "settings" | "loves">;
