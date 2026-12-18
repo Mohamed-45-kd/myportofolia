@@ -56,9 +56,7 @@ export const timeline = [
   { year: "2023", title: "Tech-Innovation Award", text: "My first website, built through judged stages in the ICT & Media Society Club." },
   { year: "2024", title: "Head of ICT, ICT & Media Society Club", text: "Built the school's first digital exam and online club registration with my team." },
   { year: "2025", title: "1st place, World Science Day", text: "Led team ICT Warriors with Najma the Robot. IGCSE Maths and Biology: grade 8." },
-  { year: "2026", title: "Graduated with A+", text: "National exam 934/1000, AS Mathematics A. Founded TechHub Solutions and ImtixaanHub." },
   { year: "Dec 2026", title: "2nd place, Taiwan ICDF Code the Future", text: "Also a Top 25 winner of the NYLP AI Hackathon and certified in Cisco Introduction to Cybersecurity." },
-  { year: "2027", title: "University", text: "Planning to study computer science and AI with a focus on cybersecurity." },
 ];
 
 /* ---------------- Skills ---------------- */
@@ -190,7 +188,7 @@ export const projects: Project[] = [
     summary: "Live city bus tracking for Hargeisa — riders see the nearest bus, so nobody waits without knowing where it is. Built with teacher Abdulaziiz Allem.",
     features: ["Nearest-bus finder", "Rider and driver views", "\"Ogow halka uu basku joogo\""],
     tech: ["Flutter", "Supabase"],
-    image: "/work/buswhere.jpg",
+    image: "/work/buswhere-app.jpg",
     github: "https://github.com/Mohamed-45-kd/buswhere",
   },
   {
@@ -203,19 +201,6 @@ export const projects: Project[] = [
     features: ["Three languages", "Book ordering"],
     tech: ["Next.js", "Supabase"],
     image: "/work/warsan.jpg",
-  },
-  {
-    slug: "techhub",
-    title: "TechHub Solutions",
-    category: "Website",
-    date: "Feb 2026",
-    status: "Live",
-    summary: "My company's website. TechHub builds digital systems for schools and entrepreneurs and was selected for the Ambaqaad accelerator.",
-    features: ["Company site", "Ambaqaad accelerator (ILO SIYB)"],
-    tech: ["Next.js"],
-    image: "/work/techhub.jpg",
-    live: "https://techhubsolutions.vercel.app",
-    github: "https://github.com/Mohamed-45-kd/techhubsolutions",
   },
 ];
 
@@ -243,11 +228,11 @@ export const experience: Experience[] = [
   { title: "Mathematics Teacher", org: "Oxford Primary School", when: "Aug – Sep 2026", kind: "Work", text: "Taught mathematics to primary classes." },
   { title: "Head of ICT, Education Department", org: "Burao Volunteers", when: "2026", kind: "Volunteer", text: "Designed the records system; 130 students registered and 121 expenses covered across four villages." },
   { title: "Social Studies Teacher", org: "IFTIIN Primary School, Burao", when: "2025", kind: "Volunteer", text: "Volunteer teaching, including lessons on rotation and revolution." },
-  { title: "Head of ICT → Vice-Chairman", org: "ICT & Media Society Club, Pharo Sheikh", when: "2024 – 2026", kind: "Volunteer", text: "Led the team behind the school's first digital exam and online registration for 5 clubs." },
+  { title: "Head of ICT → Vice-Chairman", org: "ICT & Media Society Club", when: "2024 – 2026", kind: "Volunteer", text: "Led the team behind the school's first digital exam and online registration for 5 clubs." },
   { title: "2nd place — Code the Future", org: "Taiwan ICDF", when: "Dec 2026", kind: "Competition", text: "Debugged and built features in a hospital information system in C# and JavaScript." },
   { title: "Top 25 winner — NYLP × AI Hackathon", org: "NYLP", when: "Oct 2026", kind: "Competition", text: "Saxe, an AI exam marker, selected from ~980 registrations." },
   { title: "Delegate of Poland — Model UN", org: "National Diplomacy Week, Hargeisa", when: "Nov 2026", kind: "Competition", text: "Presented Poland's position and voted on resolutions." },
-  { title: "1st place — World Science Day", org: "Pharo Sheikh", when: "Nov 2025", kind: "Competition", text: "Team leader of ICT Warriors with Najma the Robot." },
+  { title: "1st place — World Science Day", org: "World Science Day competition", when: "Nov 2025", kind: "Competition", text: "Team leader of ICT Warriors with Najma the Robot." },
 ];
 
 export const credentials = [
@@ -258,11 +243,7 @@ export const credentials = [
   { title: "ILO SIYB — 6 modules (Ambaqaad)", org: "Telesom Academy & ILO", when: "2026", tag: "Business" },
   { title: "Certificate of Participation — Model UN", org: "SOYAC", when: "Nov 2026", tag: "Diplomacy" },
   { title: "DSH Hacks V1 — Smart School System Bell", org: "DSH Hacks", when: "Jun 2026", tag: "Competition" },
-  { title: "Academic Excellence Award, 2nd place", org: "Pharo Sheikh", when: "2025–26", tag: "Academic" },
-  { title: "Pearson Edexcel IAS award, 1st place", org: "Pharo Sheikh", when: "2025–26", tag: "Academic" },
-  { title: "Science Club Nobel Prize", org: "Pharo Sheikh", when: "2025–26", tag: "Academic" },
   { title: "Tech-Innovation Award", org: "ICT & Media Society Club", when: "2023", tag: "Academic" },
-  { title: "Certificate of Leadership — Student Government", org: "Pharo Sheikh", when: "2024–25", tag: "Leadership" },
 ];
 
 /* ---------------- Gallery ---------------- */
@@ -274,7 +255,7 @@ export const gallery: GalleryItem[] = [
   { src: "/gallery/taiwan-certificate.jpg", caption: "Receiving the Certificate of Achievement for 2nd place", category: "Competitions" },
   { src: "/gallery/taiwan-top-three.jpg", caption: "The top three with the organisers", category: "Competitions" },
   { src: "/gallery/world-science-day.jpg", caption: "Receiving 1st place at World Science Day", category: "Competitions" },
-  { src: "/gallery/najma-visitors.jpg", caption: "Pharo Foundation visitors talking with Najma the Robot", category: "Events" },
+  { src: "/gallery/najma-visitors.jpg", caption: "Visitors talking with Najma the Robot", category: "Events" },
   { src: "/gallery/ambaqaad-pitch.jpg", caption: "Pitching TechHub Solutions at Ambaqaad", category: "Events" },
   { src: "/gallery/ambaqaad-cohort.jpg", caption: "The Ambaqaad cohort with our trainers", category: "Events" },
   { src: "/gallery/mun-delegates.jpg", caption: "Model UN delegates — I represented Poland", category: "Events" },
@@ -284,5 +265,4 @@ export const gallery: GalleryItem[] = [
   { src: "/gallery/networking-lesson.jpg", caption: "Teaching Grade 9 to wire Ethernet cables", category: "Teaching" },
   { src: "/gallery/iftiin-lesson.jpg", caption: "Teaching rotation and revolution at IFTIIN", category: "Teaching" },
   { src: "/gallery/english-class.jpg", caption: "End of a lesson with my students", category: "Teaching" },
-  { src: "/gallery/academic-award.jpg", caption: "Receiving the Academic Excellence award", category: "Events" },
 ];

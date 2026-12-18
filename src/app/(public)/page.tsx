@@ -54,7 +54,7 @@ function NajmaSpotlight() {
         </div>
         <p className="pf-najma-note">
           We also built eye-tracking and hand-gesture control to help people with disabilities use technology,
-          and I demonstrated Najma to Pharo Foundation visitors.
+          and I demonstrated Najma to visitors.
         </p>
         <div className="pf-hero-actions" style={{ marginTop: 18 }}>
           <a href="https://github.com/Mohamed-45-kd/Najma-The-Robot" target="_blank" rel="noopener noreferrer" className="pf-btn pf-btn-primary">
@@ -198,9 +198,13 @@ export default async function HomePage() {
                   </div>
                 ))}
               </div>
-              <h3 style={{ marginTop: 24 }}>Education</h3>
-              <p>Pharo Sheikh Secondary School, graduated 2026. Somaliland National Exam 934/1000 (A+), Pearson Edexcel AS Mathematics A and ICT B.</p>
-              <p>Islamic Studies at Machad Alsunna Institute.</p>
+              <h3 style={{ marginTop: 24 }}>Learning</h3>
+              <ul className="pf-list">
+                <li>freeCodeCamp — web development curriculum</li>
+                <li>Cisco Networking Academy — Introduction to Cybersecurity</li>
+                <li>Harvard CS50 (online)</li>
+                <li>Islamic Studies, Machad Alsunna Institute</li>
+              </ul>
             </Reveal>
           </div>
           <div className="pf-mv">
@@ -213,8 +217,8 @@ export default async function HomePage() {
               <p>{about.vision}</p>
             </Reveal>
             <Reveal className="pf-card pf-pad" delay={160}>
-              <h4>Next step</h4>
-              <p>University in 2027: computer science and AI, with a focus on cybersecurity.</p>
+              <h4>Right now</h4>
+              <p>Interning at SONYO, teaching English, and preparing for Cisco CCNA.</p>
             </Reveal>
           </div>
 
