@@ -144,7 +144,7 @@ export function SkillsExplorer() {
 
 /* ---------------- Projects ---------------- */
 
-const projectFilters = ["All", "Web platform", "AI", "Website", "Robotics"] as const;
+const projectFilters = ["All", "Web platform", "AI", "Website"] as const;
 
 function useLikes() {
   const [likes, setLikes] = useState<Record<string, boolean>>({});

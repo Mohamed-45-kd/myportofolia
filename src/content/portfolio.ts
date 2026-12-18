@@ -34,7 +34,7 @@ export const heroStats = [
 export const about = {
   title: "Solving the problems I grew up with",
   paragraphs: [
-    "I first used a computer properly when I joined Pharo Sheikh Secondary School in 2022. Four years later I have shipped platforms that students and businesses in Somaliland use, won national and international competitions, and started a company.",
+    "With more than three years of hands-on experience, I have shipped platforms that students and businesses in Somaliland use, won national and international competitions, and started a company.",
     "Most of what I build starts with a problem I saw myself: no past papers to study from before the national exam, children out of school because their families cannot pay, shops keeping their accounts in notebooks. I am now working towards information security and AI, so the systems we depend on here are also safe.",
   ],
   focus: [
@@ -53,7 +53,6 @@ export const about = {
 };
 
 export const timeline = [
-  { year: "2022", title: "Joined Pharo Sheikh Secondary School", text: "Entrance exam 191/200 — the highest in Burao." },
   { year: "2023", title: "Tech-Innovation Award", text: "My first website, built through judged stages in the ICT & Media Society Club." },
   { year: "2024", title: "Head of ICT, ICT & Media Society Club", text: "Built the school's first digital exam and online club registration with my team." },
   { year: "2025", title: "1st place, World Science Day", text: "Led team ICT Warriors with Najma the Robot. IGCSE Maths and Biology: grade 8." },
@@ -83,13 +82,13 @@ export function getSkillStats(credentialCount: number) {
     { value: `${tools.size}`, label: "Tools & technologies" },
     { value: `${skillDomains.length}`, label: "Skill domains" },
     { value: `${credentialCount}`, label: "Certificates & awards" },
-    { value: "2022", label: "Coding since" },
+    { value: "3+ yrs", label: "Experience" },
   ];
 }
 
 /* ---------------- Projects ---------------- */
 
-export type ProjectCategory = "Web platform" | "Website" | "AI" | "Robotics";
+export type ProjectCategory = "Web platform" | "Website" | "AI";
 
 export type Project = {
   slug: string;
@@ -157,19 +156,6 @@ export const projects: Project[] = [
     image: "/work/burao-dashboard.jpg",
     live: "https://burco-volunteers.vercel.app",
     highlight: "130 students",
-  },
-  {
-    slug: "najma",
-    title: "Najma the Robot",
-    category: "Robotics",
-    date: "Nov 2025",
-    status: "Prototype",
-    summary: "A Python robot that answers questions about our school using information retrieval. Won 1st place at World Science Day.",
-    features: ["Question answering about the school", "Eye-tracking & hand-gesture experiments", "Six-person team I led"],
-    tech: ["Python"],
-    image: "/work/najma.jpg",
-    github: "https://github.com/Mohamed-45-kd/Najma-The-Robot",
-    highlight: "1st place",
   },
   {
     slug: "macallin-diyaarshe",

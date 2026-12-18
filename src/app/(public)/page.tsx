@@ -33,6 +33,42 @@ function Head({ eyebrow, title, lead }: { eyebrow: string; title: string; lead?:
 
 const statIcons: IconName[] = ["download", "trophy", "award", "users"];
 
+function NajmaSpotlight() {
+  return (
+    <Reveal className="pf-card pf-najma">
+      <div className="pf-najma-media">
+        <Image src="/work/najma-robot.jpg" alt="Najma the Robot" fill sizes="(max-width: 900px) 100vw, 600px" />
+        <span className="pf-badge pf-badge-gold pf-najma-badge">★ 1st place · World Science Day</span>
+      </div>
+      <div className="pf-najma-body">
+        <p className="pf-eyebrow">Featured · Robotics & AI</p>
+        <h3>Najma the Robot</h3>
+        <p>
+          A Python robot that answers questions about our school using information retrieval — built by
+          ICT Warriors, the six-person team I led, and the project that won us 1st place.
+        </p>
+        <div className="pf-najma-stats">
+          <div><b>1st</b><span>World Science Day</span></div>
+          <div><b>6</b><span>Team members I led</span></div>
+          <div><b>Python</b><span>Information retrieval</span></div>
+        </div>
+        <p className="pf-najma-note">
+          We also built eye-tracking and hand-gesture control to help people with disabilities use technology,
+          and I demonstrated Najma to Pharo Foundation visitors.
+        </p>
+        <div className="pf-hero-actions" style={{ marginTop: 18 }}>
+          <a href="https://github.com/Mohamed-45-kd/Najma-The-Robot" target="_blank" rel="noopener noreferrer" className="pf-btn pf-btn-primary">
+            <I name="github" /> See the code
+          </a>
+          <a href="#gallery" className="pf-btn">
+            <I name="image" /> Photos
+          </a>
+        </div>
+      </div>
+    </Reveal>
+  );
+}
+
 export default async function HomePage() {
   const posts = (await getPublishedPosts()).slice(0, 3);
   const skillStats = getSkillStats(credentials.length);
@@ -103,8 +139,8 @@ export default async function HomePage() {
                 </div>
               </div>
               <div className="pf-float" style={{ top: 28, left: -18 }}>
-                National exam
-                <b>934/1000 · A+</b>
+                Experience
+                <b>3+ years</b>
               </div>
               <div className="pf-float pf-float-dark" style={{ top: 46, right: -14, animationDelay: "-2s" }}>
                 Next.js
@@ -163,7 +199,7 @@ export default async function HomePage() {
                 ))}
               </div>
               <h3 style={{ marginTop: 24 }}>Education</h3>
-              <p>Pharo Sheikh Secondary School, 2022–2026. Somaliland National Exam 934/1000 (A+), Pearson Edexcel AS Mathematics A and ICT B.</p>
+              <p>Pharo Sheikh Secondary School, graduated 2026. Somaliland National Exam 934/1000 (A+), Pearson Edexcel AS Mathematics A and ICT B.</p>
               <p>Islamic Studies at Machad Alsunna Institute.</p>
             </Reveal>
           </div>
@@ -238,6 +274,7 @@ export default async function HomePage() {
             title="Featured work"
             lead="Platforms, AI tools and prototypes I have built — most of them live and used in Somaliland."
           />
+          <NajmaSpotlight />
           <ProjectsExplorer />
           <div className="pf-card pf-pad pf-cta">
             <div>

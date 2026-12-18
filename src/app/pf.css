@@ -314,3 +314,21 @@ textarea.pf-input { height: auto; min-height: 140px; padding: 12px 14px; resize:
 }
 .pf-section-white .pf-cta { background: var(--pf-ink); }
 .pf-name em { white-space: nowrap; }
+
+/* Najma spotlight */
+.pf-najma { display: grid; overflow: hidden; margin-bottom: clamp(28px, 4vw, 44px); background: linear-gradient(135deg, #0B3B2E, #0E2A22); color: #DDEFE8; border: 0; }
+.pf-section-white .pf-najma { background: linear-gradient(135deg, #0B3B2E, #0E2A22); }
+@media (min-width: 900px) { .pf-najma { grid-template-columns: 1.05fr 1fr; } }
+.pf-najma-media { position: relative; min-height: 280px; }
+.pf-najma-media img { object-fit: cover; }
+.pf-najma-badge { position: absolute; left: 16px; top: 16px; }
+.pf-najma-body { padding: clamp(22px, 3.4vw, 40px); }
+.pf-najma .pf-eyebrow { color: #8FF0C9; }
+.pf-najma h3 { margin-top: 10px; color: #FFFFFF; font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 800; letter-spacing: -0.02em; }
+.pf-najma-body > p { margin-top: 12px; line-height: 1.7; color: rgba(221,239,232,.9); }
+.pf-najma-note { font-size: .9rem; color: rgba(221,239,232,.7) !important; }
+.pf-najma-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+.pf-najma-stats div { padding: 12px; border-radius: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); }
+.pf-najma-stats b { display: block; color: #FFFFFF; font-size: 1.25rem; font-weight: 700; }
+.pf-najma-stats span { font-size: .76rem; color: rgba(221,239,232,.7); }
+.pf-najma .pf-btn:not(.pf-btn-primary) { background: rgba(255,255,255,.08); color: #FFFFFF; border-color: rgba(255,255,255,.14); }
