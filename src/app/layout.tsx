@@ -27,6 +27,16 @@ const kanit = localFont({
   fallback: ["system-ui", "sans-serif"],
 });
 
+const serif = localFont({
+  src: [
+    { path: "./fonts/DMSerifDisplay-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/DMSerifDisplay-400-italic.woff2", weight: "400", style: "italic" },
+  ],
+  variable: "--font-serif",
+  display: "swap",
+  fallback: ["Georgia", "serif"],
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
@@ -99,7 +109,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={kanit.variable}
+      className={`${kanit.variable} ${serif.variable}`}
+      data-theme="light"
       suppressHydrationWarning
     >
       <head>

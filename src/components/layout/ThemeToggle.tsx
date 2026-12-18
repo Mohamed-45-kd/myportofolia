@@ -6,15 +6,15 @@ import { Icon } from "@/components/ui/Icon";
 type Theme = "dark" | "light";
 
 /**
- * Dark is the default theme. The toggle flips `data-theme` on <html>, matching
+ * Light is the default theme. The toggle flips `data-theme` on <html>, matching
  * the design system's light scope, and remembers the choice.
  */
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const current = (document.documentElement.dataset.theme as Theme) || "dark";
+    const current = (document.documentElement.dataset.theme as Theme) || "light";
     setTheme(current);
     setMounted(true);
   }, []);
@@ -24,7 +24,7 @@ export function ThemeToggle() {
     setTheme(next);
     document.documentElement.dataset.theme = next;
     try {
-      localStorage.setItem("mwj-theme", next);
+      localStorage.setItem("mwj-theme-v2", next);
     } catch {
       /* storage can be unavailable — the toggle still works for this visit */
     }
@@ -53,5 +53,5 @@ export function ThemeToggle() {
  * styles only hide content when JavaScript is actually available to show it.
  */
 export const themeScript = `
-(function(){document.documentElement.classList.add('js');try{var t=localStorage.getItem('mwj-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t}}catch(e){}})();
+(function(){document.documentElement.classList.add('js');var t='light';try{var s=localStorage.getItem('mwj-theme-v2');if(s==='light'||s==='dark'){t=s}}catch(e){}document.documentElement.dataset.theme=t;})();
 `.trim();

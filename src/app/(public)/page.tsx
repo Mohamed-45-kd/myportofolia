@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/content/site";
 import {
@@ -19,59 +18,54 @@ import {
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { Reveal } from "@/components/layout/Reveal";
 import { AnimatedText } from "@/components/motion/AnimatedText";
-import { Magnet } from "@/components/motion/Magnet";
+import { CursorCharacter } from "@/components/motion/CursorCharacter";
 import { Marquee } from "@/components/motion/Marquee";
 import { StackedProjects } from "@/components/motion/StackedProjects";
 import { ImpactNumbers, StoriesTeaser } from "@/components/sections/Stories";
 
 /* ---------------- Hero ---------------- */
 
-async function Hero() {
+function Hero() {
   return (
-    <section className="hero">
+    <section className="ihero">
       <div className="hero-glow" aria-hidden="true" />
       <div className="grid-texture" aria-hidden="true" />
 
-      <div className="hero-inner">
-        <div className="shell">
-          <p className="hero-mission rise">{site.mission}</p>
-        </div>
-
-        {/* Full-bleed statement. Kept on one line at every width, which is what
-            gives the reference its scale — the type shrinks, it never wraps. */}
-        <div className="hero-title-wrap">
-          <h1 className="hero-title gradient-text rise" style={{ animationDelay: "60ms" }}>
-            hi, i&apos;m mohamed
+      <div className="shell ihero-inner">
+        <div>
+          <p className="ihero-kicker rise">Portfolio · Somaliland · 2026</p>
+          <h1 className="ihero-name rise" style={{ animationDelay: "80ms" }}>
+            Mohamed
+            <em>Weli Jama</em>
           </h1>
-        </div>
-
-        <div className="shell hero-bottom">
-          <p className="hero-blurb rise" style={{ animationDelay: "350ms" }}>
-            information security · builder · teacher, building tools for students
-            and small businesses in Somaliland
+          <p className="ihero-role rise" style={{ animationDelay: "200ms" }}>
+            Information security · Builder · Teacher
           </p>
-          <div className="rise" style={{ animationDelay: "500ms" }}>
-            <ButtonLink href="/contact" size="lg">
+          <p className="ihero-blurb rise" style={{ animationDelay: "300ms" }}>
+            I build tools for students and small businesses in Somaliland, from
+            ImtixaanHub&apos;s past papers to Hage AI, and I teach what I learn.
+          </p>
+          <div className="ihero-actions rise" style={{ animationDelay: "400ms" }}>
+            <ButtonLink href="/stories" size="lg">
+              Success stories
+            </ButtonLink>
+            <ButtonLink href="/contact" variant="secondary" size="lg">
               Contact me
             </ButtonLink>
           </div>
-        </div>
-      </div>
-
-      <div className="hero-portrait rise" style={{ animationDelay: "600ms" }}>
-        <Magnet padding={150} strength={3}>
-          <div className="portrait-frame">
-            <Image
-              src="/brand/mohamed-weli-jama.jpg"
-              alt={`${site.name}, ${site.role}`}
-              width={960}
-              height={1280}
-              priority
-              sizes="(max-width: 900px) 70vw, 520px"
-              className="portrait-img"
-            />
+          <div className="ihero-badges rise" style={{ animationDelay: "500ms" }}>
+            <span className="ihero-badge"><b>2nd</b> Taiwan ICDF Code the Future</span>
+            <span className="ihero-badge"><b>Top 25</b> NYLP AI Hackathon</span>
+            <span className="ihero-badge"><b>A+</b> National exam</span>
           </div>
-        </Magnet>
+        </div>
+
+        <div className="rise" style={{ animationDelay: "250ms" }}>
+          <CursorCharacter
+            portraitSrc="/brand/mohamed-weli-jama.jpg"
+            portraitAlt={`${site.name}, ${site.role}`}
+          />
+        </div>
       </div>
     </section>
   );

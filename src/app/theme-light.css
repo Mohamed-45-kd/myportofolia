@@ -1,0 +1,208 @@
+/* ============================================================
+   Light "editorial" theme — the default look of the site.
+   White and warm off-white surfaces, a serif for names and headings,
+   and one rose accent. Only applies under [data-theme="light"], so the
+   dark theme behind the toggle keeps its original design.
+   ============================================================ */
+/* `html` raises specificity so these win over the base light tokens in globals.css. */
+html[data-theme="light"] {
+  --font-serif-stack: var(--font-serif), "DM Serif Display", Georgia, serif;
+  --rose-500: #D9577A;
+  --rose-600: #B83A5E;
+  --rose-050: #FBEFF2;
+
+  --bg-base: #FAF8F6;
+  --bg-subtle: #F3EFEB;
+  --surface-raised: #FFFFFF;
+  --surface-card: #FFFFFF;
+  --surface-inset: #F4F1EE;
+  --surface-hover: #F6F2EF;
+
+  --text-primary: #141414;
+  --text-secondary: #3A3D42;
+  --text-muted: #5E636B;
+  --text-link-hover: var(--rose-600);
+  --text-accent: var(--rose-600);
+  --border-subtle: rgba(20,20,20,.10);
+  --border-strong: rgba(20,20,20,.22);
+  --border-brand: rgba(217,87,122,.45);
+  --focus-ring: var(--rose-600);
+
+  --gradient-brand: linear-gradient(120deg, #B83A5E 0%, #D9577A 55%, #E88A6B 100%);
+  --gradient-text: linear-gradient(180deg, #141414 0%, #3A3D42 100%);
+  --gradient-hero-glow: radial-gradient(55% 55% at 75% 40%, rgba(217,87,122,.10) 0%, rgba(250,248,246,0) 70%);
+  --grid-line: rgba(20,20,20,.05);
+}
+
+[data-theme="light"] ::selection { background: rgba(217,87,122,.22); }
+
+/* Serif display type */
+[data-theme="light"] h1,
+[data-theme="light"] h2,
+[data-theme="light"] .panel-heading,
+[data-theme="light"] .section-title,
+[data-theme="light"] .page-title,
+[data-theme="light"] .big-number,
+[data-theme="light"] .stat-value,
+[data-theme="light"] .story-metric,
+[data-theme="light"] .story-row-title {
+  font-family: var(--font-serif-stack);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+[data-theme="light"] .panel-heading {
+  text-transform: none;
+  font-size: clamp(2.6rem, 8vw, 112px);
+  line-height: 1;
+}
+[data-theme="light"] .panel-heading::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin: clamp(18px, 2.4vw, 28px) auto 0;
+  border-radius: 2px;
+  background: var(--rose-500);
+}
+[data-theme="light"] .panel-dark .panel-heading {
+  background: none;
+  -webkit-background-clip: border-box; background-clip: border-box;
+  color: var(--text-primary);
+}
+[data-theme="light"] .big-number { color: var(--rose-500); opacity: .9; }
+[data-theme="light"] .big-name { letter-spacing: .02em; }
+[data-theme="light"] .panel-light { background: #FFFFFF; color: #141414; }
+[data-theme="light"] .panel-dark { background: var(--bg-base); color: var(--text-primary); }
+
+[data-theme="light"] .numbers-band .stat-value,
+[data-theme="light"] .story-metric {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--text-primary);
+}
+[data-theme="light"] .numbers-band .stat-value { color: var(--rose-600); }
+[data-theme="light"] .story-card { box-shadow: 0 1px 2px rgba(20,20,20,.04), 0 12px 32px -18px rgba(20,20,20,.18); }
+[data-theme="light"] .story-card-featured { border-color: rgba(217,87,122,.35); }
+[data-theme="light"] .story-card-featured:hover { border-color: rgba(217,87,122,.7); }
+[data-theme="light"] .story-card-featured .story-metric { color: var(--rose-600); -webkit-text-fill-color: var(--rose-600); }
+
+/* ---------- Interactive hero ---------- */
+.ihero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding-top: calc(var(--nav-h) + 24px);
+  padding-bottom: clamp(32px, 6vw, 72px);
+  overflow: hidden;
+}
+.ihero-inner {
+  position: relative;
+  display: grid;
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+}
+@media (min-width: 900px) { .ihero-inner { grid-template-columns: 1.05fr 1fr; } }
+.ihero-kicker {
+  font-size: .72rem;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  display: flex; align-items: center; gap: 12px;
+}
+.ihero-kicker::before { content: ""; width: 32px; height: 1px; background: currentColor; opacity: .5; }
+.ihero-name {
+  margin-top: clamp(16px, 2.4vw, 28px);
+  font-family: var(--font-serif-stack, var(--font-serif)), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(3.2rem, 9.5vw, 132px);
+  line-height: .92;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+.ihero-name em { display: block; font-style: italic; color: var(--rose-500, #D9577A); }
+.ihero-role {
+  margin-top: clamp(18px, 2.4vw, 28px);
+  font-size: .78rem;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.ihero-blurb {
+  margin-top: var(--space-5);
+  max-width: 30rem;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: var(--leading-relaxed);
+  color: var(--text-muted);
+}
+.ihero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+.ihero-badges { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-8); }
+.ihero-badge {
+  font-size: .72rem;
+  letter-spacing: .06em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-card);
+  color: var(--text-secondary);
+}
+.ihero-badge b { color: var(--rose-600, #B83A5E); font-weight: 600; }
+
+.ihero-stage {
+  position: relative;
+  width: min(100%, 560px);
+  aspect-ratio: 4 / 5;
+  justify-self: center;
+}
+.ihero-stage::before {
+  content: "";
+  position: absolute; inset: 8% 6% 0;
+  border-radius: 48% 48% 32px 32px;
+  background: radial-gradient(70% 60% at 50% 35%, var(--rose-050, #FBEFF2) 0%, var(--bg-subtle) 70%);
+}
+.ihero-frames { position: absolute; inset: 0; }
+.ihero-frame {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: contain; object-position: center bottom;
+  opacity: 0;
+  transition: opacity 120ms linear;
+  user-select: none; -webkit-user-drag: none;
+  pointer-events: none;
+}
+.ihero-frame.is-active { opacity: 1; }
+
+/* Fallback until the cartoon frames exist: the real portrait tilts toward the cursor. */
+.ihero-tilt {
+  position: absolute; inset: 8% 6% 0;
+  border-radius: 48% 48% 32px 32px;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 300ms cubic-bezier(.2,.7,.2,1);
+  box-shadow: 0 30px 60px -30px rgba(20,20,20,.35);
+}
+.ihero-tilt img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.ihero-glare {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(40% 40% at var(--gx, 50%) var(--gy, 30%), rgba(255,255,255,.35), rgba(255,255,255,0) 70%);
+  mix-blend-mode: soft-light;
+}
+.ihero-hint {
+  position: absolute; left: 50%; bottom: -8px; translate: -50% 100%;
+  font-size: .68rem; letter-spacing: .24em; text-transform: uppercase;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) { .ihero-tilt { transition: none; } }
+
+[data-theme="light"] .numbers-band { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+[data-theme="light"] .numbers-band .stat-value { font-size: clamp(2.6rem, 6vw, 88px); }
+[data-theme="light"] .logo-mark { background: var(--gradient-brand); }
+[data-theme="light"] .page-title,
+[data-theme="light"] .section-title,
+[data-theme="light"] .project-title,
+[data-theme="light"] .cta-title {
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+[data-theme="light"] .page-title { color: var(--text-primary); background: none; -webkit-text-fill-color: currentColor; }
