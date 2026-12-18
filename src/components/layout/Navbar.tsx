@@ -15,7 +15,7 @@ function Logo() {
       </span>
       <span className="logo-text">
         <span className="logo-name">{site.name}</span>
-        <span className="logo-role">Software &amp; Web Developer</span>
+        <span className="logo-role">Security · Builder · Teacher</span>
       </span>
     </Link>
   );

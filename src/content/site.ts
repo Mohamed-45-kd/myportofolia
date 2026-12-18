@@ -60,7 +60,7 @@ function resolveSiteUrl(): string {
 export const site = {
   name: "Mohamed Weli Jama",
   shortName: "MWJ",
-  role: "Software Developer & Web Developer",
+  role: "Information Security · Builder · Teacher",
   /** Set verbatim, always in tracked uppercase. Never paraphrased, never translated. */
   mission: "My mission is to digitalize our Country.",
   tagline: "I build software that solves real problems — and keeps working after handover.",
@@ -68,7 +68,7 @@ export const site = {
   url: resolveSiteUrl(),
 
   description:
-    "Mohamed Weli Jama is a software and web developer building school management systems, ordering platforms and custom management software. Mission: to digitalize our Country.",
+    "Mohamed Weli Jama is a self-taught developer from Somaliland: founder of ImtixaanHub and Hage AI, 2nd place in Taiwan ICDF's Code the Future, and a Top 25 winner of the NYLP AI Hackathon. Mission: to digitalize our Country.",
 
   contact: {
     email: "mohwelijama@gmail.com",
@@ -89,9 +89,9 @@ export const site = {
 export const nav: { href: string; label: string }[] = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
+  { href: "/stories", label: "Stories" },
   { href: "/skills", label: "Skills" },
   { href: "/projects", label: "Projects" },
-  { href: "/services", label: "Services" },
   { href: "/journey", label: "Journey" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },

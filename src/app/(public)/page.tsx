@@ -15,7 +15,6 @@ import {
   Icon,
   IconBubble,
   SectionHeading,
-  Stat,
 } from "@/components/ui";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { Reveal } from "@/components/layout/Reveal";
@@ -23,6 +22,7 @@ import { AnimatedText } from "@/components/motion/AnimatedText";
 import { Magnet } from "@/components/motion/Magnet";
 import { Marquee } from "@/components/motion/Marquee";
 import { StackedProjects } from "@/components/motion/StackedProjects";
+import { ImpactNumbers, StoriesTeaser } from "@/components/sections/Stories";
 
 /* ---------------- Hero ---------------- */
 
@@ -47,8 +47,8 @@ async function Hero() {
 
         <div className="shell hero-bottom">
           <p className="hero-blurb rise" style={{ animationDelay: "350ms" }}>
-            a software &amp; web developer building the systems that replace a
-            paper register
+            information security · builder · teacher, building tools for students
+            and small businesses in Somaliland
           </p>
           <div className="rise" style={{ animationDelay: "500ms" }}>
             <ButtonLink href="/contact" size="lg">
@@ -77,27 +77,6 @@ async function Hero() {
   );
 }
 
-/* ---------------- Numbers strip ---------------- */
-
-async function Numbers() {
-  const [publishedProjects, services, skillGroups] = await Promise.all([
-    getPublishedProjects(),
-    getServices(),
-    getSkillGroups(),
-  ]);
-
-  return (
-    <section className="shell numbers-band">
-      <Stat value={String(publishedProjects.length)} label="Projects shipped or in build" />
-      <Stat value={String(services.length)} label="Services offered" />
-      <Stat
-        value={String(skillGroups.reduce((n, g) => n + g.items.length, 0))}
-        label="Technologies in use"
-      />
-    </section>
-  );
-}
-
 /* ---------------- Screenshot marquee ---------------- */
 
 async function ScreenshotMarquee() {
@@ -122,7 +101,7 @@ function AboutPanel() {
 
         <AnimatedText
           className="statement"
-          text="I am a software and web developer. Most of what I build is management software — the systems that hold the records an organisation runs on. I care about two things more than anything else: that the thing gets shipped, and that it still works six months after I hand it over."
+          text="I am a self-taught developer from Somaliland working towards information security and AI. I founded ImtixaanHub, a free exam-preparation platform students use every day, and Hage AI, a business app powered by Google Gemini. I teach English in a primary school, and I care about two things more than anything else: that the thing gets shipped, and that it still works six months after I hand it over."
         />
 
         <div className="statement-actions">
@@ -288,7 +267,8 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Numbers />
+      <ImpactNumbers />
+      <StoriesTeaser />
       <ScreenshotMarquee />
       <AboutPanel />
       <SkillsOverview />
